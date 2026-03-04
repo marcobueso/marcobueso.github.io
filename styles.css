@@ -1,5 +1,5 @@
-/* Import JetBrains Mono Font */
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+/* Import Inter Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap');
 
 /* CSS Custom Properties */
 :root {
@@ -36,7 +36,8 @@
 }
 
 body {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
     background-color: var(--primary-bg);
     color: var(--primary-text);
     line-height: 1.6;
@@ -126,7 +127,7 @@ body {
 .hero {
     min-height: 100vh;
     margin-top: 60px;
-    padding: 40px 20px 120px;
+    padding: 40px 20px 80px;
 }
 
 .hero-content {
@@ -182,7 +183,7 @@ body {
 }
 
 .about-section {
-    max-width: 1400px;
+    max-width: 720px;
     margin: 0 auto;
     padding: 0 20px;
 }
@@ -190,10 +191,10 @@ body {
 .about-section p {
     margin-bottom: 1.5rem;
     color: var(--primary-text);
-    line-height: 3;
-    text-align: center;
-    font-size: 1.1rem;
-    font-weight: 600;
+    line-height: 1.8;
+    text-align: left;
+    font-size: 1.05rem;
+    font-weight: 400;
 }
 
 /* Skills Section (now on work page) */
@@ -266,26 +267,18 @@ body {
 }
 
 .section-title {
-    font-size: 2rem;
+    font-size: 1.6rem;
     margin-bottom: 1rem;
-    color: var(--border-color);
-    background-color: var(--accent-color);
-    padding: 1rem 2rem;
-    border: 3px solid var(--border-color);
+    color: var(--primary-text);
+    font-weight: 600;
     display: inline-block;
     position: relative;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 0.3rem;
 }
 
 .section-title::after {
-    content: '';
-    position: absolute;
-    top: 6px;
-    left: 6px;
-    width: 100%;
-    height: 100%;
-    background-color: var(--border-color);
-    z-index: -1;
-    border: 3px solid var(--border-color);
+    display: none;
 }
 
 .contact-description {
@@ -304,30 +297,22 @@ body {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.8rem 1.2rem;
-    color: var(--border-color);
+    padding: 0.6rem 1rem;
+    color: var(--secondary-text);
     text-decoration: none;
-    font-weight: 600;
-    border: 3px solid var(--border-color);
-    position: relative;
-    transition: background-color 0.3s ease;
-    background-color: var(--white-text);
+    font-weight: 500;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s;
 }
 
 .contact-item::after {
-    content: '';
-    position: absolute;
-    top: 4px;
-    left: 4px;
-    width: 100%;
-    height: 100%;
-    background-color: var(--border-color);
-    z-index: -1;
-    border: 3px solid var(--border-color);
+    display: none;
 }
 
 .contact-item:hover {
-    background-color: var(--accent-color);
+    color: var(--white-text);
+    border-color: var(--accent-color);
 }
 
 /* Branded hover effects for contact items */
@@ -472,10 +457,11 @@ body {
 .personal-grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: auto auto;
+    grid-template-rows: auto auto auto;
     grid-template-areas:
+        "strava  strava  strava"
         "pullups pullups pullups"
-        "strava  songs   books-section";
+        "songs   songs   books-section";
     gap: 2rem;
     margin-bottom: 3rem;
     align-items: start;  /* Each card sizes to its own content */
@@ -544,6 +530,238 @@ body {
     height: 500px;
     border: 2px solid var(--border-color);
     background-color: var(--white-text);
+}
+
+/* Strava Running Dashboard */
+.strava-stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.strava-stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    border: 2px solid var(--border-color);
+    background-color: var(--card-bg);
+    text-align: center;
+    gap: 0.25rem;
+}
+
+.strava-stat-icon {
+    font-size: 1.3rem;
+    color: var(--strava-color);
+}
+
+.strava-stat-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--strava-color);
+}
+
+.strava-stat-label {
+    font-size: 0.75rem;
+    color: var(--secondary-text);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.strava-charts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.strava-chart-box {
+    border: 2px solid var(--border-color);
+    padding: 1rem;
+    background-color: var(--card-bg);
+    min-width: 0;
+    overflow: hidden;
+}
+
+.strava-chart-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary-text);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.strava-chart-wrapper {
+    height: 220px;
+    position: relative;
+    width: 100%;
+}
+
+.strava-bottom-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.strava-recent-runs,
+.strava-prs {
+    min-width: 0;
+    overflow: hidden;
+    border: 2px solid var(--border-color);
+    padding: 1rem;
+    background-color: var(--card-bg);
+}
+
+.strava-runs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 300px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--strava-color) transparent;
+}
+
+.strava-runs-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.strava-runs-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.strava-runs-list::-webkit-scrollbar-thumb {
+    background-color: var(--strava-color);
+    border-radius: 3px;
+}
+
+.strava-runs-list::-webkit-scrollbar-thumb:hover {
+    background-color: #e04400;
+}
+
+.strava-run-item {
+    display: flex;
+    flex-direction: column;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--primary-bg);
+    transition: border-color 0.2s;
+}
+
+.strava-run-item:hover {
+    border-color: var(--strava-color);
+}
+
+.strava-run-name {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--primary-text);
+    margin-bottom: 0.25rem;
+}
+
+.strava-run-details {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--secondary-text);
+}
+
+.strava-pr-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.strava-pr-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--primary-bg);
+}
+
+.strava-pr-item:hover {
+    border-color: var(--strava-color);
+}
+
+.strava-pr-distance {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--primary-text);
+    min-width: 120px;
+}
+
+.strava-pr-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--strava-color);
+    flex: 1;
+}
+
+.strava-pr-date {
+    font-size: 0.75rem;
+    color: var(--secondary-text);
+}
+
+.strava-updated {
+    text-align: right;
+    font-size: 0.7rem;
+    color: var(--secondary-text);
+    font-style: italic;
+    margin-top: 0.5rem;
+}
+
+.strava-empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: var(--secondary-text);
+}
+
+.strava-empty-state code {
+    background-color: var(--card-bg);
+    padding: 2px 6px;
+    border: 1px solid var(--border-color);
+    font-size: 0.85rem;
+}
+
+/* Unit Toggle (km / mi) */
+.card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.unit-toggle {
+    display: inline-flex;
+    border: 2px solid var(--border-color);
+    overflow: hidden;
+    margin-left: auto;
+}
+
+.unit-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border: none;
+    cursor: pointer;
+    background-color: var(--white-text);
+    color: var(--secondary-text);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.unit-btn.active {
+    background-color: var(--strava-color);
+    color: var(--white-text);
+}
+
+.unit-btn:not(.active):hover {
+    background-color: var(--card-bg);
+    color: var(--primary-text);
 }
 
 /* Guitar Songs and Books Styling */
@@ -813,8 +1031,8 @@ body {
     .personal-grid {
         grid-template-columns: 1fr;
         grid-template-areas:
-            "pullups"
             "strava"
+            "pullups"
             "songs"
             "books-section";
         gap: 1.5rem;
@@ -837,6 +1055,33 @@ body {
         width: 100%;
         max-width: 350px;
         height: 450px;
+    }
+
+    /* Strava dashboard responsive */
+    .strava-stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .strava-charts-row,
+    .strava-bottom-row {
+        grid-template-columns: 1fr;
+    }
+
+    .strava-chart-wrapper {
+        height: 180px;
+    }
+
+    .strava-run-details {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .strava-pr-item {
+        flex-wrap: wrap;
+    }
+
+    .strava-pr-distance {
+        min-width: auto;
     }
 
     .song-item, .book-item {

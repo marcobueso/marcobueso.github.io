@@ -9,9 +9,19 @@ const allBooks = [
         isbn: "9788420618418",
         status: "Reading",
         progress: 40,
-        genre: "Literary Fiction",
+        genre: "Philosophy",
         startDate: "2026-01-11",
         thoughts: "Camus el GOAT"
+    },
+    {
+        title: "No Country for Old Men",
+        author: "Cormac McCarthy",
+        isbn: "9780375706677",
+        status: "Reading",
+        progress: 5,
+        genre: "Literary Fiction",
+        startDate: "2026-02-14",
+        thoughts: "Elliott rec"
     },
 
     // Books I've Read (add your finished books here)
