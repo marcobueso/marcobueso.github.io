@@ -454,21 +454,20 @@ body {
     padding: 20px 20px 60px;
 }
 
-.personal-grid {
+/* ─── Other Section Bento Grid ─── */
+.other-bento-grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: auto auto auto;
+    grid-template-rows: auto auto;
     grid-template-areas:
-        "strava  strava  strava"
         "pullups pullups pullups"
         "songs   songs   books-section";
-    gap: 2rem;
+    gap: 1.5rem;
     margin-bottom: 3rem;
-    align-items: start;  /* Each card sizes to its own content */
+    align-items: start;
 }
 
 .pullups-card { grid-area: pullups; }
-.strava-card  { grid-area: strava; }
 .songs-card   { grid-area: songs; }
 
 /* Books section - stacked cards in right column */
@@ -476,7 +475,7 @@ body {
     grid-area: books-section;
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.5rem;
 }
 
 /* Pull-ups Chart Container */
@@ -485,37 +484,14 @@ body {
     height: 300px;
 }
 
-.personal-card {
-    background-color: var(--white-text);
-    border: 3px solid var(--border-color);
-    position: relative;
-    overflow: hidden;
-}
+/* ─── Per-panel accent colors (Other section) ─── */
+.pullups-card  { --panel-accent: #14b8a6; }
+.songs-card    { --panel-accent: #8b5cf6; }
+.reading-card  { --panel-accent: #3b82f6; }
+.read-card     { --panel-accent: #10b981; }
 
-.personal-card::after {
-    content: '';
-    position: absolute;
-    top: 6px;
-    left: 6px;
-    width: 100%;
-    height: 100%;
-    background-color: var(--border-color);
-    z-index: -1;
-    border: 3px solid var(--border-color);
-}
-
-.card-title {
-    font-size: 1.5rem;
-    color: var(--border-color);
-    background-color: var(--accent-color);
-    padding: 1rem 1.5rem;
-    margin: 0;
-    font-weight: 700;
-    border-bottom: 3px solid var(--border-color);
-}
-
-.card-content {
-    padding: 1.5rem;
+.other-bento-grid .bento-panel-title {
+    border-left: 3px solid var(--panel-accent);
 }
 
 /* Strava Widget Styling */
@@ -530,6 +506,274 @@ body {
     height: 500px;
     border: 2px solid var(--border-color);
     background-color: var(--white-text);
+}
+
+/* ─── Section Header Row ─── */
+.section-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.section-header-row .section-title {
+    margin-bottom: 0;
+}
+
+/* ─── Strava Bento Grid ─── */
+.strava-bento-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto auto auto auto auto auto auto;
+    grid-template-areas:
+        "stats     stats     stats"
+        "calendar  calendar  calendar"
+        "goal      goal      routes"
+        "weekly    hrpace    routes"
+        "pace      pace      predictor"
+        "dist      day       predictor"
+        "runs      runs      prs";
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+/* ─── Bento Panel Base ─── */
+.bento-panel {
+    background-color: var(--card-bg);
+    border: 2px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.bento-panel-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary-text);
+    padding: 0.75rem 1rem;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: rgba(255,255,255,0.03);
+}
+
+.bento-panel-content {
+    padding: 1rem;
+    flex: 1;
+    min-height: 0;
+}
+
+/* ─── Bento Panel Sizes ─── */
+#bento-stats     { grid-area: stats; }
+#bento-calendar  { grid-area: calendar; }
+#bento-goal      { grid-area: goal; }
+#bento-routes    { grid-area: routes; }
+#bento-weekly    { grid-area: weekly; }
+#bento-hr-pace   { grid-area: hrpace; }
+#bento-pace      { grid-area: pace; }
+#bento-predictor { grid-area: predictor; }
+#bento-dist      { grid-area: dist; }
+#bento-day       { grid-area: day; }
+#bento-runs      { grid-area: runs; }
+#bento-prs       { grid-area: prs; }
+
+/* Stats bar has no title bar, just content */
+#bento-stats {
+    border: none;
+    background: transparent;
+}
+
+#bento-stats .bento-panel-content {
+    padding: 0;
+}
+
+/* ─── Consistency Calendar ─── */
+.calendar-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-rows: repeat(7, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(12px, 1fr);
+    gap: 3px;
+    min-width: 680px;
+}
+
+.calendar-cell {
+    aspect-ratio: 1;
+    border-radius: 2px;
+    background-color: rgba(255,255,255,0.06);
+    position: relative;
+    cursor: default;
+    min-width: 10px;
+    min-height: 10px;
+}
+
+.calendar-cell[data-distance] {
+    cursor: pointer;
+}
+
+.calendar-cell.level-1 { background-color: rgba(252, 76, 2, 0.25); }
+.calendar-cell.level-2 { background-color: rgba(252, 76, 2, 0.45); }
+.calendar-cell.level-3 { background-color: rgba(252, 76, 2, 0.65); }
+.calendar-cell.level-4 { background-color: #fc4c02; }
+
+.calendar-tooltip {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #111;
+    color: #e8e8e8;
+    padding: 4px 8px;
+    font-size: 0.7rem;
+    white-space: nowrap;
+    border: 1px solid var(--border-color);
+    pointer-events: none;
+    z-index: 10;
+    display: none;
+}
+
+.calendar-cell:hover .calendar-tooltip {
+    display: block;
+}
+
+.calendar-labels {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 0.65rem;
+    color: var(--secondary-text);
+}
+
+.calendar-legend-cell {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+.calendar-month-labels {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 4px;
+    min-width: 680px;
+}
+
+.calendar-month-label {
+    font-size: 0.65rem;
+    color: var(--secondary-text);
+    text-align: left;
+}
+
+/* ─── Route Maps ─── */
+.route-maps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 520px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--strava-color) transparent;
+}
+
+.route-maps-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.route-maps-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.route-maps-list::-webkit-scrollbar-thumb {
+    background-color: var(--strava-color);
+    border-radius: 3px;
+}
+
+.route-map-item {
+    border: 1px solid var(--border-color);
+    background-color: var(--primary-bg);
+}
+
+.route-map-canvas {
+    width: 100%;
+    height: 160px;
+}
+
+.route-map-label {
+    padding: 0.4rem 0.6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.route-map-name {
+    font-weight: 700;
+    color: var(--primary-text);
+}
+
+.route-map-meta {
+    color: var(--secondary-text);
+}
+
+/* ─── Race Predictor ─── */
+.race-predictor-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.race-predictor-card {
+    border: 1px solid var(--border-color);
+    background-color: var(--primary-bg);
+    padding: 1rem;
+    text-align: center;
+}
+
+.race-predictor-distance {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--secondary-text);
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+}
+
+.race-predictor-time {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--strava-color);
+    margin-bottom: 0.3rem;
+}
+
+.race-predictor-basis {
+    font-size: 0.65rem;
+    color: var(--secondary-text);
+    font-style: italic;
+}
+
+.race-predictor-note {
+    font-size: 0.65rem;
+    color: var(--secondary-text);
+    font-style: italic;
+    text-align: center;
+    margin-top: 0.75rem;
+}
+
+.race-predictor-empty {
+    color: var(--secondary-text);
+    font-style: italic;
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 0.85rem;
 }
 
 /* Strava Running Dashboard */
@@ -729,12 +973,6 @@ body {
 }
 
 /* Unit Toggle (km / mi) */
-.card-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
 .unit-toggle {
     display: inline-flex;
     border: 2px solid var(--border-color);
@@ -772,7 +1010,7 @@ body {
 }
 
 .empty-message {
-    color: #666;
+    color: var(--secondary-text);
     font-style: italic;
     text-align: center;
     padding: 1rem;
@@ -782,15 +1020,13 @@ body {
     display: flex;
     gap: 1rem;
     padding: 1rem;
-    border: 2px solid #e0e0e0;
-    border-radius: 8px;
-    background-color: #fafafa;
-    transition: background-color 0.3s ease;
+    border: 1px solid var(--border-color);
+    background-color: var(--primary-bg);
+    transition: border-color 0.2s;
 }
 
 .song-item:hover, .book-item:hover {
-    background-color: var(--accent-color);
-    opacity: 0.9;
+    border-color: var(--panel-accent, var(--accent-color));
 }
 
 .song-cover, .book-cover {
@@ -802,7 +1038,7 @@ body {
     height: 60px;
     object-fit: cover;
     border-radius: 4px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
 }
 
 .book-cover img {
@@ -810,7 +1046,7 @@ body {
     height: 75px;
     object-fit: cover;
     border-radius: 4px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
 }
 
 .song-details, .book-details {
@@ -821,7 +1057,7 @@ body {
 .song-title, .book-title {
     font-size: 1rem;
     font-weight: 700;
-    color: var(--border-color);
+    color: var(--primary-text);
     margin: 0 0 0.25rem 0;
     line-height: 1.3;
 }
@@ -835,14 +1071,14 @@ body {
 
 .song-album, .book-genre {
     font-size: 0.8rem;
-    color: #666;
+    color: var(--secondary-text);
     margin: 0 0 0.5rem 0;
     font-style: italic;
 }
 
 .book-date {
     font-size: 0.75rem;
-    color: #666;
+    color: var(--secondary-text);
     margin: 0 0 0.5rem 0;
 }
 
@@ -896,8 +1132,8 @@ body {
 .song-difficulty {
     font-size: 0.7rem;
     padding: 2px 6px;
-    background-color: #ddd;
-    color: var(--border-color);
+    background-color: rgba(255,255,255,0.1);
+    color: var(--secondary-text);
     border-radius: 12px;
     font-weight: 600;
 }
@@ -920,14 +1156,14 @@ body {
 .progress-bar {
     flex: 1;
     height: 6px;
-    background-color: #e0e0e0;
+    background-color: rgba(255,255,255,0.1);
     border-radius: 3px;
     overflow: hidden;
 }
 
 .progress-fill {
     height: 100%;
-    background-color: var(--primary-bg);
+    background-color: var(--panel-accent, var(--accent-color));
     border-radius: 3px;
     transition: width 0.3s ease;
 }
@@ -1028,27 +1264,39 @@ body {
         text-align: center;
     }
 
-    .personal-grid {
+    .other-bento-grid {
         grid-template-columns: 1fr;
         grid-template-areas:
-            "strava"
             "pullups"
             "songs"
             "books-section";
         gap: 1.5rem;
     }
 
+    /* Bento grid mobile: single column, auto rows */
+    .strava-bento-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "stats"
+            "calendar"
+            "goal"
+            "weekly"
+            "hrpace"
+            "pace"
+            "routes"
+            "predictor"
+            "dist"
+            "day"
+            "runs"
+            "prs";
+    }
+
+    .route-maps-list {
+        max-height: none;
+    }
+
     .books-section {
         gap: 1.5rem;
-    }
-
-    .card-title {
-        font-size: 1.3rem;
-        padding: 0.8rem 1rem;
-    }
-
-    .card-content {
-        padding: 1rem;
     }
 
     #strava-widget iframe {

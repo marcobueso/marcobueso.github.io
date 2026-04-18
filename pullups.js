@@ -99,11 +99,11 @@ function initializePullupChart() {
                 {
                     label: 'Actual',
                     data: actualData,
-                    borderColor: '#50C878',
-                    backgroundColor: '#50C878',
+                    borderColor: '#14b8a6',
+                    backgroundColor: '#14b8a6',
                     borderWidth: 2,
                     pointRadius: 5,
-                    pointBackgroundColor: '#50C878',
+                    pointBackgroundColor: '#14b8a6',
                     fill: false,
                     tension: 0
                 }
@@ -120,7 +120,7 @@ function initializePullupChart() {
             plugins: {
                 legend: {
                     labels: {
-                        color: '#2a2a2a',
+                        color: '#e8e8e8',
                         font: {
                             family: "'JetBrains Mono', monospace"
                         }
