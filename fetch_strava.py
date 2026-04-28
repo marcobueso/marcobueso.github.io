@@ -73,15 +73,16 @@ def fetch_athlete_stats(token, athlete_id):
 
 
 def fetch_activities(token, per_page=100):
-    """Fetch recent activities, filtering to runs only."""
+    """Fetch activities from the last 365 days, filtering to runs only."""
     headers = {"Authorization": f"Bearer {token}"}
     all_activities = []
+    after_epoch = int((datetime.now() - timedelta(days=365)).timestamp())
 
-    for page in range(1, 4):  # Up to 300 activities
+    for page in range(1, 8):  # Up to 700 activities
         resp = requests.get(
             "https://www.strava.com/api/v3/athlete/activities",
             headers=headers,
-            params={"per_page": per_page, "page": page}
+            params={"per_page": per_page, "page": page, "after": after_epoch}
         )
         resp.raise_for_status()
         activities = resp.json()
@@ -91,6 +92,8 @@ def fetch_activities(token, per_page=100):
 
     # Filter to runs only
     runs = [a for a in all_activities if a.get("type") == "Run"]
+    # Sort most-recent-first (Strava returns chronological order with 'after' param)
+    runs.sort(key=lambda a: a["start_date_local"], reverse=True)
     print(f"📊 Fetched {len(runs)} runs from {len(all_activities)} total activities")
     return runs
 
@@ -162,12 +165,17 @@ def build_strava_data(activities, stats):
     """Build the stravaData object from API responses."""
     ytd_run = stats.get("ytd_run_totals", {})
 
-    # Build recent runs list (last 20)
+    # Build recent runs list (last 20) with polyline and start location
     recent = []
     for act in activities[:20]:
         dist_km = act["distance"] / 1000
         time_min = act["moving_time"] / 60
         pace = time_min / dist_km if dist_km > 0 else 0
+
+        polyline = None
+        act_map = act.get("map", {})
+        if act_map:
+            polyline = act_map.get("summary_polyline") or None
 
         recent.append({
             "name": act["name"],
@@ -177,7 +185,17 @@ def build_strava_data(activities, stats):
             "averagePace": round(pace, 2),
             "totalElevation": round(act.get("total_elevation_gain", 0)),
             "averageHeartrate": act.get("average_heartrate"),
+            "startLatlng": act.get("start_latlng"),
+            "polyline": polyline,
             "type": "Run"
+        })
+
+    # Build allRuns for consistency calendar and cumulative goal tracker
+    all_runs = []
+    for act in activities:
+        all_runs.append({
+            "date": act["start_date_local"][:10],
+            "distance": round(act["distance"] / 1000, 2)
         })
 
     return {
@@ -189,6 +207,7 @@ def build_strava_data(activities, stats):
             "totalElevation": round(ytd_run.get("elevation_gain", 0))
         },
         "recentRuns": recent,
+        "allRuns": all_runs,
         "weeklyMileage": compute_weekly_mileage(activities),
         "personalRecords": compute_personal_records(activities)
     }
@@ -254,6 +273,9 @@ def main():
             print(f"   • {len(data['recentRuns'])} recent runs")
             print(f"   • {len(data['weeklyMileage'])} weeks of mileage data")
             print(f"   • {len(data['personalRecords'])} personal records")
+            print(f"   • {len(data['allRuns'])} total runs (calendar/goal data)")
+            routes = sum(1 for r in data['recentRuns'] if r.get('polyline'))
+            print(f"   • {routes} runs with route polylines")
             print(f"\n📁 Now commit and push strava.js to update your site.")
         else:
             print("❌ Failed to write strava.js")
