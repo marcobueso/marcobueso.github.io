@@ -194,6 +194,16 @@ h1 a {
     padding: 10px 0;
 }
 
+.about-site {
+    width: 100%;
+    margin-top: 40px;
+    font-size: 16px;
+}
+
+.about-site p + p {
+    margin-top: 16px;
+}
+
 @media (max-width: 600px) {
     .contact h2 {
         width: 100%;
