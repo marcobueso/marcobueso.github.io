@@ -1,1370 +1,207 @@
-/* Import Inter Font */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap');
-
-/* CSS Custom Properties */
 :root {
-    /* --primary-bg: #028090;
-    --nav-bg: #000000;
-    --primary-text: #1a1a1a;
-    --secondary-text: #2d2d2d;
-    --accent-color: #f0a202;
-    --border-color: #000000;
-    --white-text: #ffffff; */
-    --primary-bg: #181818;    /* Deep charcoal */
-    --nav-bg: #0f0f0f;        /* Slightly darker header/nav */
-    --primary-text: #e8e8e8;  /* Gentle white-gray */
-    --secondary-text: #a0a0a0;/* Muted gray */
-    --accent-color: #bfbfbf;  /* Silver-gray accent */
-    --border-color: #2a2a2a;  /* Soft divider */
-    --white-text: #f5f5f5;    /* For highlights/buttons */
-    --card-bg: #222222;       /* Slightly elevated surfaces */
-    
-    /* Branded Colors */
-    --github-color: #333333;
-    --linkedin-color: #0077b5;
-    --instagram-color: #e4405f;
-    --spotify-color: #1db954;
-    --strava-color: #fc4c02;
-    --email-color: #ea4335;
+    --ink: #101010;
+    --paper: #ffffff;
+    --blue: #1c3fe0;
+    --blue-dark: #0b1f80;
+    --blue-line: #8ea2ff;
 }
 
-/* Reset and Base Styles */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: 'Inter', sans-serif;
-    font-weight: 300;
-    background-color: var(--primary-bg);
-    color: var(--primary-text);
-    line-height: 1.6;
-    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
 }
 
-/* Navigation */
-.navbar {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    background-color: var(--nav-bg);
-    border-bottom: 2px solid var(--accent-color);
-    z-index: 1000;
+a {
+    color: var(--blue);
 }
 
-.nav-container {
-    max-width: 1600px;
-    margin: 0 auto;
-    padding: 0 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 60px;
+a:hover {
+    color: var(--blue-dark);
 }
 
-.nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+a:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 4px;
 }
 
-.nav-headshot {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    border: 2px solid var(--accent-color);
-    object-fit: cover;
-    object-position: center;
-}
-
-.nav-logo a {
-    font-size: 1.5rem;
+h2 {
+    font-size: 22px;
     font-weight: 700;
-    color: var(--white-text);
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.nav-logo a:hover {
-    color: var(--accent-color);
-}
-
-.nav-menu {
-    display: flex;
-    gap: 2rem;
-}
-
-.nav-link {
-    color: var(--white-text);
-    text-decoration: none;
-    font-weight: 500;
-    padding: 8px 16px;
-}
-
-.nav-link:hover,
-.nav-link.active {
-    color: var(--accent-color);
-}
-
-.hamburger {
-    display: none;
-    flex-direction: column;
-    cursor: pointer;
-}
-
-.bar {
-    width: 25px;
-    height: 3px;
-    background-color: var(--white-text);
-    margin: 3px 0;
-}
-
-/* Hero Section */
-.hero {
-    min-height: 100vh;
-    margin-top: 60px;
-    padding: 40px 20px 80px;
-}
-
-.hero-content {
-    max-width: 1600px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
 }
 
 .container {
-    max-width: 1600px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-.hero-header {
-    text-align: center;
-    padding: 20px 0;
-}
-
-.hero-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    text-decoration: underline;
-    text-decoration-color: var(--accent-color);
-    text-underline-offset: 8px;
-    color: var(--primary-text);
-}
-
-.hero-subtitle {
-    font-size: 1.5rem;
-    color: var(--border-color);
-    font-weight: 600;
-    background-color: var(--white-text);
-    padding: 1rem 2rem;
-    border: 3px solid var(--border-color);
-    display: inline-block;
-    position: relative;
-}
-
-.hero-subtitle::after {
-    content: '';
-    position: absolute;
-    top: 6px;
-    left: 6px;
-    width: 100%;
-    height: 100%;
-    background-color: var(--border-color);
-    z-index: -1;
-    border: 3px solid var(--border-color);
-}
-
-.about-section {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-.about-section p {
-    margin-bottom: 1.5rem;
-    color: var(--primary-text);
-    line-height: 1.8;
-    text-align: left;
-    font-size: 1.05rem;
-    font-weight: 400;
-}
-
-/* Skills Section (now on work page) */
-.skills-section {
-    max-width: 1200px;
-    margin: 3rem auto;
-    padding: 0 20px;
-    text-align: center;
-}
-
-.skills {
-    margin: 2rem 0;
-}
-
-.skills h3 {
-    color: var(--primary-text);
-    margin-bottom: 1rem;
-    font-size: 1.2rem;
-}
-
-.skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-    margin-bottom: 2rem;
-    justify-content: center;
-}
-
-.skill-tag {
-    color: var(--primary-text);
-    background-color: var(--card-bg);
-    border: 2px solid var(--accent-color);
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    font-weight: 500;
-}
-
-.about-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    max-width: 600px;
-    margin: 0 auto;
-}
-
-.stat {
-    text-align: center;
-    padding: 1rem;
-}
-
-.stat-number {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--accent-colo);
-    margin-bottom: 0.3rem;
-}
-
-.stat-label {
-    color: var(--primary-text);
-    font-size: 0.8rem;
-}
-
-/* Contact Section */
-.contact-section {
-    text-align: center;
-    padding: 2rem 20px;
     max-width: 1200px;
     margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
 }
 
-.section-title {
-    font-size: 1.6rem;
-    margin-bottom: 1rem;
-    color: var(--primary-text);
-    font-weight: 600;
-    display: inline-block;
-    position: relative;
-    border-bottom: 2px solid var(--accent-color);
-    padding-bottom: 0.3rem;
-}
-
-.section-title::after {
-    display: none;
-}
-
-.contact-description {
-    color: var(--primary-text);
-    margin-bottom: 1.5rem;
-}
-
-.contact-info {
-    display: flex;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.contact-item {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.6rem 1rem;
-    color: var(--secondary-text);
-    text-decoration: none;
-    font-weight: 500;
-    border: 1px solid var(--border-color);
-    background-color: var(--card-bg);
-    transition: border-color 0.2s, color 0.2s, background-color 0.2s;
-}
-
-.contact-item::after {
-    display: none;
-}
-
-.contact-item:hover {
-    color: var(--white-text);
-    border-color: var(--accent-color);
-}
-
-/* Branded hover effects for contact items */
-.contact-item[href*="github.com"]:hover {
-    background-color: var(--github-color) !important;
-    color: var(--white-text);
-}
-
-.contact-item[href*="linkedin.com"]:hover {
-    background-color: var(--linkedin-color) !important;
-    color: var(--white-text);
-}
-
-.contact-item[href*="instagram.com"]:hover {
-    background-color: var(--instagram-color) !important;
-    color: var(--white-text);
-}
-
-.contact-item[href*="spotify.com"]:hover {
-    background-color: var(--spotify-color) !important;
-    color: var(--white-text);
-}
-
-.contact-item[href*="strava.com"]:hover {
-    background-color: var(--strava-color) !important;
-    color: var(--white-text);
-}
-
-.contact-item[href^="mailto:"]:hover {
-    background-color: var(--email-color) !important;
-    color: var(--white-text);
-}
-
-/* Work Page */
-.work-hero {
-    padding: 100px 20px 40px;
-    text-align: center;
-}
-
-.page-title {
-    font-size: 3rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    color: var(--primary-text);
-}
-
-.page-subtitle {
-    font-size: 1.2rem;
-    color: var(--secondary-text);
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.projects {
-    padding: 20px 20px 60px;
-}
-
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-    margin-bottom: 3rem;
-}
-
-.project-card {
-    padding: 1.5rem;
-    background-color: var(--white-text);
-    border: 3px solid var(--border-color);
-    position: relative;
-}
-
-.project-card::after {
-    content: '';
-    position: absolute;
-    top: 6px;
-    left: 6px;
-    width: 100%;
-    height: 100%;
-    background-color: var(--border-color);
-    z-index: -1;
-    border: 3px solid var(--border-color);
-}
-
-.project-title {
-    font-size: 1.3rem;
-    color: var(--border-color);
-    margin-bottom: 1rem;
-    font-weight: 700;
-}
-
-.project-description {
-    color: var(--border-color);
-    margin-bottom: 1.5rem;
-}
-
-.project-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-}
-
-.tech-tag {
-    color: var(--border-color);
-    background-color: var(--accent-color);
-    padding: 4px 8px;
-    font-size: 0.7rem;
-    font-weight: 600;
-    border: 2px solid var(--border-color);
-}
-
-.project-links {
-    display: flex;
-    gap: 1rem;
-}
-
-.project-link {
-    color: var(--border-color);
-    background-color: var(--white-text);
-    text-decoration: none;
-    padding: 0.5rem 1rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    border: 2px solid var(--border-color);
-    transition: background-color 0.3s ease;
-}
-
-.project-link:hover {
-    background-color: var(--accent-color);
-}
-
-/* Personal Page */
-.personal-hero {
-    padding: 100px 20px 40px;
-    text-align: center;
-}
-
-.personal-content {
-    padding: 20px 20px 60px;
-}
-
-/* ─── Other Section Bento Grid ─── */
-.other-bento-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: auto auto;
-    grid-template-areas:
-        "pullups pullups pullups"
-        "songs   songs   books-section";
-    gap: 1.5rem;
-    margin-bottom: 3rem;
-    align-items: start;
-}
-
-.pullups-card { grid-area: pullups; }
-.songs-card   { grid-area: songs; }
-
-/* Books section - stacked cards in right column */
-.books-section {
-    grid-area: books-section;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-/* Pull-ups Chart Container */
-.pullups-chart-container {
-    width: 100%;
-    height: 300px;
-}
-
-/* ─── Per-panel accent colors (Other section) ─── */
-.pullups-card  { --panel-accent: #14b8a6; }
-.songs-card    { --panel-accent: #8b5cf6; }
-.reading-card  { --panel-accent: #3b82f6; }
-.read-card     { --panel-accent: #10b981; }
-
-.other-bento-grid .bento-panel-title {
-    border-left: 3px solid var(--panel-accent);
-}
-
-/* Strava Widget Styling */
-#strava-widget {
-    display: flex;
-    justify-content: center;
-}
-
-#strava-widget iframe {
-    width: 100%;
-    max-width: 400px;
-    height: 500px;
-    border: 2px solid var(--border-color);
-    background-color: var(--white-text);
-}
-
-/* ─── Section Header Row ─── */
-.section-header-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1.5rem;
-}
-
-.section-header-row .section-title {
-    margin-bottom: 0;
-}
-
-/* ─── Strava Bento Grid ─── */
-.strava-bento-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: auto auto auto auto auto auto auto;
-    grid-template-areas:
-        "stats     stats     stats"
-        "calendar  calendar  calendar"
-        "goal      goal      routes"
-        "weekly    hrpace    routes"
-        "pace      pace      predictor"
-        "dist      day       predictor"
-        "runs      runs      prs";
-    gap: 1.5rem;
-    margin-bottom: 3rem;
-}
-
-/* ─── Bento Panel Base ─── */
-.bento-panel {
-    background-color: var(--card-bg);
-    border: 2px solid var(--border-color);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    min-width: 0;
-}
-
-.bento-panel-title {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--primary-text);
-    padding: 0.75rem 1rem;
-    margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    border-bottom: 1px solid var(--border-color);
-    background-color: rgba(255,255,255,0.03);
-}
-
-.bento-panel-content {
-    padding: 1rem;
-    flex: 1;
-    min-height: 0;
-}
-
-/* ─── Bento Panel Sizes ─── */
-#bento-stats     { grid-area: stats; }
-#bento-calendar  { grid-area: calendar; }
-#bento-goal      { grid-area: goal; }
-#bento-routes    { grid-area: routes; }
-#bento-weekly    { grid-area: weekly; }
-#bento-hr-pace   { grid-area: hrpace; }
-#bento-pace      { grid-area: pace; }
-#bento-predictor { grid-area: predictor; }
-#bento-dist      { grid-area: dist; }
-#bento-day       { grid-area: day; }
-#bento-runs      { grid-area: runs; }
-#bento-prs       { grid-area: prs; }
-
-/* Stats bar has no title bar, just content */
-#bento-stats {
-    border: none;
-    background: transparent;
-}
-
-#bento-stats .bento-panel-content {
-    padding: 0;
-}
-
-/* ─── Consistency Calendar ─── */
-.calendar-container {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-}
-
-.calendar-grid {
-    display: grid;
-    grid-template-rows: repeat(7, 1fr);
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(12px, 1fr);
-    gap: 3px;
-    min-width: 680px;
-}
-
-.calendar-cell {
-    aspect-ratio: 1;
-    border-radius: 2px;
-    background-color: rgba(255,255,255,0.06);
-    position: relative;
-    cursor: default;
-    min-width: 10px;
-    min-height: 10px;
-}
-
-.calendar-cell[data-distance] {
-    cursor: pointer;
-}
-
-.calendar-cell.level-1 { background-color: rgba(252, 76, 2, 0.25); }
-.calendar-cell.level-2 { background-color: rgba(252, 76, 2, 0.45); }
-.calendar-cell.level-3 { background-color: rgba(252, 76, 2, 0.65); }
-.calendar-cell.level-4 { background-color: #fc4c02; }
-
-.calendar-tooltip {
-    position: absolute;
-    bottom: calc(100% + 6px);
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: #111;
-    color: #e8e8e8;
-    padding: 4px 8px;
-    font-size: 0.7rem;
+.nowrap {
     white-space: nowrap;
-    border: 1px solid var(--border-color);
-    pointer-events: none;
-    z-index: 10;
-    display: none;
 }
 
-.calendar-cell:hover .calendar-tooltip {
+/* Intro */
+.intro {
+    padding-top: 56px;
+}
+
+.headshot {
     display: block;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 32px;
 }
 
-.calendar-labels {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 4px;
-    margin-top: 8px;
-    font-size: 0.65rem;
-    color: var(--secondary-text);
+h1 {
+    max-width: 15.5em;
+    font-size: clamp(35px, 5.4vw, 70px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    text-wrap: pretty;
 }
 
-.calendar-legend-cell {
-    width: 12px;
-    height: 12px;
-    border-radius: 2px;
+h1 a {
+    text-decoration-thickness: 4px;
+    text-underline-offset: 7px;
 }
 
-.calendar-month-labels {
-    display: flex;
-    gap: 3px;
-    margin-bottom: 4px;
-    min-width: 680px;
+.background {
+    max-width: 34em;
+    margin-top: 28px;
+    font-size: 20px;
+    text-wrap: balance;
 }
 
-.calendar-month-label {
-    font-size: 0.65rem;
-    color: var(--secondary-text);
-    text-align: left;
+/* Work */
+.work {
+    padding: 88px 0 72px;
 }
 
-/* ─── Route Maps ─── */
-.route-maps-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    max-height: 520px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--strava-color) transparent;
+.work h2 {
+    margin-bottom: 8px;
 }
 
-.route-maps-list::-webkit-scrollbar {
-    width: 6px;
+.work article {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 6px 48px;
+    padding: 26px 0;
+    border-top: 2px solid var(--ink);
 }
 
-.route-maps-list::-webkit-scrollbar-track {
-    background: transparent;
+.work p,
+.note {
+    text-wrap: balance;
 }
 
-.route-maps-list::-webkit-scrollbar-thumb {
-    background-color: var(--strava-color);
-    border-radius: 3px;
+.work h3 {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
 }
 
-.route-map-item {
-    border: 1px solid var(--border-color);
-    background-color: var(--primary-bg);
+/* Personal */
+.personal {
+    background: var(--blue);
+    color: var(--paper);
 }
 
-.route-map-canvas {
-    width: 100%;
-    height: 160px;
+.personal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 56px 48px;
+    padding-top: 72px;
+    padding-bottom: 72px;
 }
 
-.route-map-label {
-    padding: 0.4rem 0.6rem;
+.big-number {
+    margin: 6px 0 8px;
+    font-size: 84px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.bests {
+    margin-top: 20px;
+}
+
+.bests div {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    font-size: 0.75rem;
-    border-top: 1px solid var(--border-color);
+    gap: 16px;
+    padding: 7px 0;
+    border-top: 1px solid var(--blue-line);
 }
 
-.route-map-name {
+.bests dd {
     font-weight: 700;
-    color: var(--primary-text);
 }
 
-.route-map-meta {
-    color: var(--secondary-text);
+.note {
+    margin-top: 8px;
+    font-size: 15px;
 }
 
-/* ─── Race Predictor ─── */
-.race-predictor-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+.items {
+    margin-top: 9px;
+    list-style: none;
 }
 
-.race-predictor-card {
-    border: 1px solid var(--border-color);
-    background-color: var(--primary-bg);
-    padding: 1rem;
-    text-align: center;
-}
-
-.race-predictor-distance {
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: var(--secondary-text);
-    letter-spacing: 1px;
-    margin-bottom: 0.3rem;
-}
-
-.race-predictor-time {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--strava-color);
-    margin-bottom: 0.3rem;
-}
-
-.race-predictor-basis {
-    font-size: 0.65rem;
-    color: var(--secondary-text);
-    font-style: italic;
-}
-
-.race-predictor-note {
-    font-size: 0.65rem;
-    color: var(--secondary-text);
-    font-style: italic;
-    text-align: center;
-    margin-top: 0.75rem;
-}
-
-.race-predictor-empty {
-    color: var(--secondary-text);
-    font-style: italic;
-    text-align: center;
-    padding: 2rem 1rem;
-    font-size: 0.85rem;
-}
-
-/* Strava Running Dashboard */
-.strava-stats-bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-.strava-stat-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 1rem;
-    border: 2px solid var(--border-color);
-    background-color: var(--card-bg);
-    text-align: center;
-    gap: 0.25rem;
-}
-
-.strava-stat-icon {
-    font-size: 1.3rem;
-    color: var(--strava-color);
-}
-
-.strava-stat-value {
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--strava-color);
-}
-
-.strava-stat-label {
-    font-size: 0.75rem;
-    color: var(--secondary-text);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.strava-charts-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    margin-bottom: 1.5rem;
-}
-
-.strava-chart-box {
-    border: 2px solid var(--border-color);
-    padding: 1rem;
-    background-color: var(--card-bg);
-    min-width: 0;
-    overflow: hidden;
-}
-
-.strava-chart-title {
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--primary-text);
-    margin-bottom: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.strava-chart-wrapper {
-    height: 220px;
-    position: relative;
-    width: 100%;
-}
-
-.strava-bottom-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    margin-bottom: 1rem;
-}
-
-.strava-recent-runs,
-.strava-prs {
-    min-width: 0;
-    overflow: hidden;
-    border: 2px solid var(--border-color);
-    padding: 1rem;
-    background-color: var(--card-bg);
-}
-
-.strava-runs-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    max-height: 300px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--strava-color) transparent;
-}
-
-.strava-runs-list::-webkit-scrollbar {
-    width: 6px;
-}
-
-.strava-runs-list::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.strava-runs-list::-webkit-scrollbar-thumb {
-    background-color: var(--strava-color);
-    border-radius: 3px;
-}
-
-.strava-runs-list::-webkit-scrollbar-thumb:hover {
-    background-color: #e04400;
-}
-
-.strava-run-item {
-    display: flex;
-    flex-direction: column;
-    padding: 0.6rem 0.8rem;
-    border: 1px solid var(--border-color);
-    background-color: var(--primary-bg);
-    transition: border-color 0.2s;
-}
-
-.strava-run-item:hover {
-    border-color: var(--strava-color);
-}
-
-.strava-run-name {
-    font-weight: 700;
-    font-size: 0.85rem;
-    color: var(--primary-text);
-    margin-bottom: 0.25rem;
-}
-
-.strava-run-details {
-    display: flex;
-    gap: 1rem;
-    font-size: 0.75rem;
-    color: var(--secondary-text);
-}
-
-.strava-pr-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.strava-pr-item {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.6rem 0.8rem;
-    border: 1px solid var(--border-color);
-    background-color: var(--primary-bg);
-}
-
-.strava-pr-item:hover {
-    border-color: var(--strava-color);
-}
-
-.strava-pr-distance {
-    font-weight: 700;
-    font-size: 0.9rem;
-    color: var(--primary-text);
-    min-width: 120px;
-}
-
-.strava-pr-value {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--strava-color);
-    flex: 1;
-}
-
-.strava-pr-date {
-    font-size: 0.75rem;
-    color: var(--secondary-text);
-}
-
-.strava-updated {
-    text-align: right;
-    font-size: 0.7rem;
-    color: var(--secondary-text);
-    font-style: italic;
-    margin-top: 0.5rem;
-}
-
-.strava-empty-state {
-    text-align: center;
-    padding: 2rem;
-    color: var(--secondary-text);
-}
-
-.strava-empty-state code {
-    background-color: var(--card-bg);
-    padding: 2px 6px;
-    border: 1px solid var(--border-color);
-    font-size: 0.85rem;
-}
-
-/* Unit Toggle (km / mi) */
-.unit-toggle {
-    display: inline-flex;
-    border: 2px solid var(--border-color);
-    overflow: hidden;
-    margin-left: auto;
-}
-
-.unit-btn {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 4px 12px;
-    border: none;
-    cursor: pointer;
-    background-color: var(--white-text);
-    color: var(--secondary-text);
-    transition: background-color 0.2s, color 0.2s;
-}
-
-.unit-btn.active {
-    background-color: var(--strava-color);
-    color: var(--white-text);
-}
-
-.unit-btn:not(.active):hover {
-    background-color: var(--card-bg);
-    color: var(--primary-text);
-}
-
-/* Guitar Songs and Books Styling */
-.items-container {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.empty-message {
-    color: var(--secondary-text);
-    font-style: italic;
-    text-align: center;
-    padding: 1rem;
-}
-
-.song-item, .book-item {
-    display: flex;
-    gap: 1rem;
-    padding: 1rem;
-    border: 1px solid var(--border-color);
-    background-color: var(--primary-bg);
-    transition: border-color 0.2s;
-}
-
-.song-item:hover, .book-item:hover {
-    border-color: var(--panel-accent, var(--accent-color));
-}
-
-.song-cover, .book-cover {
-    flex-shrink: 0;
-}
-
-.song-cover img {
-    width: 60px;
-    height: 60px;
-    object-fit: cover;
-    border-radius: 4px;
-    border: 1px solid var(--border-color);
-}
-
-.book-cover img {
-    width: 50px;
-    height: 75px;
-    object-fit: cover;
-    border-radius: 4px;
-    border: 1px solid var(--border-color);
-}
-
-.song-details, .book-details {
-    flex: 1;
-    min-width: 0;
-}
-
-.song-title, .book-title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--primary-text);
-    margin: 0 0 0.25rem 0;
+.items li {
+    padding: 5px 0;
     line-height: 1.3;
 }
 
-.song-artist, .book-author {
-    font-size: 0.9rem;
-    color: var(--secondary-text);
-    margin: 0 0 0.25rem 0;
-    font-weight: 500;
+.items strong {
+    display: block;
+    font-weight: 700;
 }
 
-.song-album, .book-genre {
-    font-size: 0.8rem;
-    color: var(--secondary-text);
-    margin: 0 0 0.5rem 0;
-    font-style: italic;
-}
-
-.book-date {
-    font-size: 0.75rem;
-    color: var(--secondary-text);
-    margin: 0 0 0.5rem 0;
-}
-
-.song-meta, .book-meta {
+/* Contact */
+.contact {
     display: flex;
-    gap: 0.5rem;
     flex-wrap: wrap;
-    margin-bottom: 0.5rem;
+    align-items: baseline;
+    gap: 8px 32px;
+    padding-top: 56px;
+    padding-bottom: 56px;
 }
 
-.song-status, .book-status {
-    font-size: 0.7rem;
-    padding: 2px 6px;
-    border-radius: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+.contact h2 {
+    margin-right: auto;
+    font-size: 40px;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
 }
 
-/* Status colors */
-.status-learning {
-    background-color: #ffeaa7;
-    color: #d63031;
+.contact a {
+    padding: 10px 0;
 }
 
-.status-practicing {
-    background-color: #74b9ff;
-    color: #0984e3;
-}
-
-.status-mastered {
-    background-color: #00b894;
-    color: #ffffff;
-}
-
-.status-reading {
-    background-color: #74b9ff;
-    color: #0984e3;
-}
-
-.status-finished {
-    background-color: #00b894;
-    color: #ffffff;
-}
-
-.status-want-to-read {
-    background-color: #fd79a8;
-    color: #e84393;
-}
-
-.song-difficulty {
-    font-size: 0.7rem;
-    padding: 2px 6px;
-    background-color: rgba(255,255,255,0.1);
-    color: var(--secondary-text);
-    border-radius: 12px;
-    font-weight: 600;
-}
-
-.book-thoughts {
-    font-size: 0.8rem;
-    color: var(--secondary-text);
-    font-style: italic;
-    margin-top: 0.5rem;
-    line-height: 1.4;
-}
-
-.progress-container {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 0.5rem 0;
-}
-
-.progress-bar {
-    flex: 1;
-    height: 6px;
-    background-color: rgba(255,255,255,0.1);
-    border-radius: 3px;
-    overflow: hidden;
-}
-
-.progress-fill {
-    height: 100%;
-    background-color: var(--panel-accent, var(--accent-color));
-    border-radius: 3px;
-    transition: width 0.3s ease;
-}
-
-.progress-text {
-    font-size: 0.75rem;
-    color: var(--secondary-text);
-    font-weight: 600;
-    min-width: 35px;
-}
-
-.loading {
-    text-align: center;
-    padding: 2rem;
-    color: var(--secondary-text);
-    font-style: italic;
-}
-
-/* Footer */
-.footer {
-    padding: 2rem 0;
-    text-align: center;
-    background-color: var(--nav-bg);
-}
-
-.footer p {
-    color: var(--white-text);
-    font-size: 0.8rem;
-}
-
-.footer-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    .nav-menu {
-        position: fixed;
-        left: -100%;
-        top: 60px;
-        flex-direction: column;
-        background-color: var(--nav-bg);
+@media (max-width: 600px) {
+    .contact h2 {
         width: 100%;
-        text-align: center;
-        padding: 2rem 0;
-    }
-
-    .nav-menu.active {
-        left: 0;
-    }
-
-    .hamburger {
-        display: flex;
-    }
-
-    .hero-title {
-        font-size: 2rem;
-    }
-
-    .hero-content {
-        gap: 2rem;
-    }
-
-    .contact-info {
-        flex-direction: column;
-        align-items: center;
-        gap: 1rem;
-    }
-
-    .contact-item {
-        width: 100%;
-        max-width: 250px;
-        justify-content: center;
-    }
-
-    .about-stats {
-        grid-template-columns: 1fr;
-    }
-
-    .nav-headshot {
-        width: 45px;
-        height: 45px;
-    }
-
-    .page-title {
-        font-size: 2rem;
-    }
-
-    .project-links {
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-
-    .project-link {
-        text-align: center;
-    }
-
-    .other-bento-grid {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-            "pullups"
-            "songs"
-            "books-section";
-        gap: 1.5rem;
-    }
-
-    /* Bento grid mobile: single column, auto rows */
-    .strava-bento-grid {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-            "stats"
-            "calendar"
-            "goal"
-            "weekly"
-            "hrpace"
-            "pace"
-            "routes"
-            "predictor"
-            "dist"
-            "day"
-            "runs"
-            "prs";
-    }
-
-    .route-maps-list {
-        max-height: none;
-    }
-
-    .books-section {
-        gap: 1.5rem;
-    }
-
-    #strava-widget iframe {
-        width: 100%;
-        max-width: 350px;
-        height: 450px;
-    }
-
-    /* Strava dashboard responsive */
-    .strava-stats-bar {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .strava-charts-row,
-    .strava-bottom-row {
-        grid-template-columns: 1fr;
-    }
-
-    .strava-chart-wrapper {
-        height: 180px;
-    }
-
-    .strava-run-details {
-        flex-wrap: wrap;
-        gap: 0.5rem;
-    }
-
-    .strava-pr-item {
-        flex-wrap: wrap;
-    }
-
-    .strava-pr-distance {
-        min-width: auto;
-    }
-
-    .song-item, .book-item {
-        flex-direction: column;
-        text-align: center;
-        gap: 0.75rem;
-    }
-
-    .song-cover, .book-cover {
-        align-self: center;
-    }
-
-    .song-meta, .book-meta {
-        justify-content: center;
-    }
-
-    .progress-container {
-        justify-content: center;
-    }
-
-    .footer-content {
-        gap: 0.75rem;
     }
 }
 
-@media (max-width: 480px) {
-    .hero {
-        padding: 20px 10px 80px;
-    }
-
-    .hero-content {
-        gap: 1.5rem;
-    }
-
-    .section-title {
-        font-size: 1.5rem;
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 }

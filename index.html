@@ -3,94 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mark Bueso</title>
-    <link rel="icon" type="image/png" href="icon_toon.png">
+    <title>Marco Bueso</title>
+    <meta name="description" content="Software engineer in Austin, Texas. I like solving tough problems and building useful systems.">
+    <link rel="canonical" href="https://marcobueso.github.io/">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- Link preview for LinkedIn, messages and so on -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://marcobueso.github.io/">
+    <meta property="og:title" content="Marco Bueso">
+    <meta property="og:description" content="Software engineer in Austin, Texas. I like solving tough problems and building useful systems.">
+    <meta property="og:image" content="https://marcobueso.github.io/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Marco Bueso, software engineer in Austin, Texas">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <img src="icon.jpg" alt="Marco Bueso" class="nav-headshot">
-                <a href="#home">Marco Bueso <i class="fas fa-code"></i></a>
-            </div>
-            <div class="nav-menu">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="work.html" class="nav-link">My Work</a>
-                <a href="personal.html" class="nav-link">Personal</a>
-            </div>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-        </div>
-    </nav>
+    <main class="container">
+        <header class="intro">
+            <img src="icon.jpg" alt="Marco Bueso" class="headshot" width="96" height="96">
+            <h1>I'm Marco Bueso, a software engineer in Austin. I like solving tough problems and building useful systems. Outside work, I <a href="#running">run</a>, <a href="#reading">read</a>, and <a href="#guitar" class="nowrap">learn guitar</a>.</h1>
+            <p class="background">I studied biomedical engineering and computer science, and I like tinkering with hardware on the side.</p>
+        </header>
 
-    <main>
-        <section id="home" class="hero">
-            <div class="hero-content">
-                <div class="hero-header">
-                    <h1 class="hero-title">Marco Bueso</h1>
-                </div>
-                
-                <div class="hero-main">
-                    <div class="about-section">
-                        <p>
-                            I studied biomedical engineering and computer science, and now work as a software engineer in Austin, TX.<br>
-                            I like solving tough problems and building useful systems, especially where hardware and software meet. My skills span full-stack development, wireless tech, automation, cloud computing, databases, and prompt engineering. For work or collaboration, head to the <a href="work.html">My Work</a> section.
-                        </p>
-                        <p>
-                            If I could, I'd spend most of my time playing guitar, tinkering with hardware+software projects, and listening to records. I'm still figuring out the bigger picture, but I know I want to stay curious, keep creating, and never stop learning. For more about me beyond work, see the <a href="personal.html">Personal</a> tab.
-                        </p>
-                    </div>
-                </div>
+        <section id="work" class="work">
+            <h2>Work</h2>
 
-                <div class="contact-section">
-                    <h2 class="section-title">Contact</h2>
-                    <p class="contact-description">
-                        Let's be friends
-                    </p>
-                    <div class="contact-info">
-                        <a href="mailto:mbueso97@gmail.com" class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            Email
-                        </a>
-                        <a href="https://github.com/marcobueso" class="contact-item" target="_blank">
-                            <i class="fab fa-github"></i>
-                            GitHub
-                        </a>
-                        <a href="https://linkedin.com/in/marcobueso" class="contact-item" target="_blank">
-                            <i class="fab fa-linkedin"></i>
-                            LinkedIn
-                        </a>
-                        <a href="https://instagram.com/markbues" class="contact-item" target="_blank">
-                            <i class="fab fa-instagram"></i>
-                            Instagram
-                        </a>
-                        <a href="https://open.spotify.com/user/mbueso97" class="contact-item" target="_blank">
-                            <i class="fab fa-spotify"></i>
-                            Spotify
-                        </a>
-                        <a href="https://www.strava.com/athletes/marcobueso" class="contact-item" target="_blank">
-                            <i class="fab fa-strava"></i>
-                            Strava
-                        </a>
-                    </div>
-                </div>
-            </div>
+            <article>
+                <h3>athenahealth</h3>
+                <p>Software engineer since 2023. I help modernize a legacy monolith by moving core backends to Java services on Kubernetes, and I've worked on server upgrades and migrations. I also draft new features and delegate work using an AI-driven development process.</p>
+            </article>
+
+            <article>
+                <h3>Tiny MEX</h3>
+                <p><strong>In progress.</strong> A live, miniature Mexico City International Airport. It matches real aircraft positions to the airport's flight board and draws them on an isometric map generated from OpenStreetMap. Built with TypeScript, Canvas and Cloudflare Workers.</p>
+            </article>
+
+            <article>
+                <h3>Sidecars on the Central Lane</h3>
+                <p>How sidecar proxies affect microservice performance. Presented at HotInfra 2023. <a href="https://arxiv.org/abs/2306.15792" class="nowrap" target="_blank" rel="noopener">Read the paper</a></p>
+            </article>
+
+            <article>
+                <h3>Levbeth Medical</h3>
+                <p>Rebuilt every frontend component for their web application, reusable and easier to maintain.</p>
+            </article>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p> 2025 Marco Bueso. Built on HTML, CSS, JS.</p>
-            </div>
+    <div id="personal" class="personal">
+        <div class="container personal-grid">
+            <section id="running">
+                <h2>Running</h2>
+                <p class="big-number" id="running-distance"></p>
+                <p id="running-total"></p>
+                <dl class="bests" id="running-bests"></dl>
+                <p class="note" id="running-updated"></p>
+            </section>
+
+            <section id="reading">
+                <h2>A few books I've read</h2>
+                <ul class="items" id="books-read"></ul>
+            </section>
+
+            <section id="guitar">
+                <h2>Songs I play on guitar</h2>
+                <ul class="items" id="guitar-songs"></ul>
+            </section>
         </div>
+    </div>
+
+    <footer class="container contact">
+        <h2>Let's be friends</h2>
+        <a href="mailto:mbueso97@gmail.com">Email</a>
+        <a href="https://github.com/marcobueso" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/marcobueso" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://instagram.com/markbues" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://open.spotify.com/user/mbueso97" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://www.strava.com/athletes/marcobueso" target="_blank" rel="noopener">Strava</a>
+        <a href="https://github.com/marcobueso/marcobueso.github.io" target="_blank" rel="noopener">See the code</a>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="strava.js"></script>
+    <script src="books.js"></script>
+    <script src="guitar.js"></script>
 </body>
 </html>
