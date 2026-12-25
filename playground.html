@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playground – Marco Bueso</title>
+    <meta name="description" content="Interactive ink made of text characters. Move your cursor or finger to draw.">
+    <link rel="canonical" href="https://marcobueso.github.io/playground">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- Link preview for LinkedIn, messages and so on -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://marcobueso.github.io/playground">
+    <meta property="og:title" content="Playground – Marco Bueso">
+    <meta property="og:description" content="Interactive ink made of text characters. Move your cursor or finger to draw.">
+    <meta property="og:image" content="https://marcobueso.github.io/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Marco Bueso, software engineer in Austin, Texas">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700&display=swap">
+    <link rel="stylesheet" href="playground.css">
+</head>
+<body>
+    <h1 class="hidden-text">Playground</h1>
+    <canvas id="ink" role="img" aria-label="Ink made of text characters that follows your cursor or finger"></canvas>
+
+    <a href="index.html" class="home">Marco Bueso</a>
+    <button type="button" id="paper" class="paper">White paper</button>
+
+    <nav class="pieces" aria-label="Pieces">
+        <button type="button" data-piece="hidden">Hidden</button>
+        <button type="button" data-piece="smoke">Smoke</button>
+        <button type="button" data-piece="brush">Brush</button>
+        <button type="button" data-piece="drops">Drops</button>
+    </nav>
+
+    <script src="playground.js"></script>
+</body>
+</html>
